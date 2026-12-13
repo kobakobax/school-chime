@@ -39,15 +39,16 @@ function playSound(soundKey) {
 
     console.log("再生開始", soundKey);
 
-    const source =
-        audioContext.createBufferSource();
+    const source = audioContext.createBufferSource();
 
-    source.buffer =
-        audioBuffers[soundKey];
+    source.buffer = audioBuffers[soundKey];
 
-    source.connect(
-        audioContext.destination
-    );
+    const gainNode = audioContext.createGain();
+
+    gainNode.gain.value = 1.0;
+
+    source.connect(gainNode);
+    gainNode.connect(audioContext.destination);
 
     source.onended = () => {
         console.log("再生終了");
@@ -56,6 +57,8 @@ function playSound(soundKey) {
     source.start(0);
 
     console.log("start実行");
+    console.log("context:", audioContext.state);
+    console.log("currentTime:", audioContext.currentTime);
 }
 let schedules = [];
 let sessionStarted = false;
