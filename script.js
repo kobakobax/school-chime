@@ -35,21 +35,26 @@ async function loadSounds() {
         audioBuffers[key] = audioBuffer;
     }
 }
-function playSound(soundKey) {
-    console.log(audioContext.state);
+async function playSound(soundKey) {
 
-    console.log("再生開始", soundKey);
+    console.log("再生前:", audioContext.state);
 
-    const source = audioContext.createBufferSource();
+    if (audioContext.state === "suspended") {
 
-    source.buffer = audioBuffers[soundKey];
+        await audioContext.resume();
 
-    const gainNode = audioContext.createGain();
+        console.log("resume後:", audioContext.state);
+    }
 
-    gainNode.gain.value = 1.0;
+    const source =
+        audioContext.createBufferSource();
 
-    source.connect(gainNode);
-    gainNode.connect(audioContext.destination);
+    source.buffer =
+        audioBuffers[soundKey];
+
+    source.connect(
+        audioContext.destination
+    );
 
     source.onended = () => {
         console.log("再生終了");
@@ -58,8 +63,7 @@ function playSound(soundKey) {
     source.start(0);
 
     console.log("start実行");
-    console.log("context:", audioContext.state);
-    console.log("currentTime:", audioContext.currentTime);
+}
 }
 let schedules = [];
 let sessionStarted = false;
@@ -125,7 +129,7 @@ document.getElementById("startSessionBtn")
 
         console.log("state2:", audioContext.state);
 
-        alert("音声が有効になりました");
+        console.log("音声有効");
 
     } catch(error) {
 
@@ -416,11 +420,11 @@ window.addEventListener(
 );
 
 document.getElementById("testSoundBtn")
-.addEventListener("click", () => {
+.addEventListener("click", async () => {
 
     const selectedSound =
         document.getElementById("soundSelect").value;
 
-    playSound(selectedSound);
+    await playSound(selectedSound);
 
 });
