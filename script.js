@@ -37,10 +37,7 @@ async function loadSounds() {
 }
 function playSound(soundKey) {
 
-    if (!audioBuffers[soundKey]) {
-        console.error("音声未読込:", soundKey);
-        return;
-    }
+    console.log("再生開始", soundKey);
 
     const source =
         audioContext.createBufferSource();
@@ -52,7 +49,13 @@ function playSound(soundKey) {
         audioContext.destination
     );
 
+    source.onended = () => {
+        console.log("再生終了");
+    };
+
     source.start(0);
+
+    console.log("start実行");
 }
 let schedules = [];
 let sessionStarted = false;
