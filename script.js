@@ -1,19 +1,27 @@
 const SOUNDS = {
     bell1: {
-        name: "チャイム1",
+        name: "ウエストミンスターTOA",
         file: "sounds/bell1.m4a"
     },
     bell2: {
-        name: "チャイム2",
+        name: "ウエストミンスターvictor電子",
         file: "sounds/bell2.m4a"
     },
     bell3: {
-        name: "チャイム3",
+        name: "ウエストミンスターvictor",
         file: "sounds/bell3.m4a"
     },
     bell4: {
-        name: "チャイム4",
+        name: "ウエストミンスターPanasonic",
         file: "sounds/bell4.m4a"
+    },
+    bell5: {
+        name: "慶應義塾三田矢上チャイム",
+        file: "sounds/慶應義塾三田矢上チャイム.m4a"
+    },
+    bell6: {
+        name: "慶應義塾日吉チャイム",
+        file: "sounds/慶應義塾日吉チャイム.m4a"
     }
 };
 let audioContext;
