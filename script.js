@@ -36,6 +36,7 @@ async function loadSounds() {
     }
 }
 function playSound(soundKey) {
+    console.log(audioContext.state);
 
     console.log("再生開始", soundKey);
 
