@@ -10,7 +10,7 @@ const SOUNDS = {
     bell3: {
         name: "チャイム3",
         file: "sounds/bell3.m4a"
-    }
+    },
     bell4: {
         name: "チャイム4",
         file: "sounds/bell4.m4a"
