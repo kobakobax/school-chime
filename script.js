@@ -84,12 +84,39 @@ document.getElementById("startSessionBtn")
     try {
 
         if (!audioContext) {
-            await loadSounds();
+
+            audioContext =
+                new (window.AudioContext || window.webkitAudioContext)();
+
+            await audioContext.resume();
+
+            console.log("state1:", audioContext.state);
+
+            // iOS解除用の無音再生
+            const buffer =
+                audioContext.createBuffer(
+                    1,
+                    1,
+                    22050
+                );
+
+            const source =
+                audioContext.createBufferSource();
+
+            source.buffer = buffer;
+
+            source.connect(
+                audioContext.destination
+            );
+
+            source.start(0);
         }
 
-        await audioContext.resume();
-
         sessionStarted = true;
+
+        await loadSounds();
+
+        console.log("state2:", audioContext.state);
 
         alert("音声が有効になりました");
 
@@ -99,6 +126,7 @@ document.getElementById("startSessionBtn")
 
         alert("音声初期化失敗");
     }
+
 });
 
 document.getElementById("fullscreenBtn")
