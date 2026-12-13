@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Chime Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>School Chime Timer</h1>
+
+    <div class="top-buttons">
+        <button id="fullscreenBtn">⛶ 全画面表示</button>
+        <button id="startSessionBtn">▶ セッション開始</button>
+    </div>
+
+    <div class="clock-card">
+        <h2>現在時刻</h2>
+        <div id="currentTime" class="big-time">--:--:--</div>
+    </div>
+
+    <div class="next-card">
+        <h2>次のチャイム</h2>
+
+        <div id="nextName">予定なし</div>
+
+        <div id="nextTime" class="next-time">
+            --
+        </div>
+
+        <div id="countdown" class="countdown">
+            --:--:--
+        </div>
+    </div>
+
+    <hr>
+
+    <h2>スケジュール追加</h2>
+
+    <div class="form-block">
+
+        <input
+            type="text"
+            id="eventName"
+            placeholder="名称（試験開始など）">
+
+        <select id="inputType">
+            <option value="absolute">時刻指定</option>
+            <option value="relative">○分後指定</option>
+        </select>
+
+        <input
+            type="time"
+            id="absoluteTime">
+
+        <input
+            type="number"
+            id="relativeValue"
+            placeholder="数値"
+            style="display:none;">
+
+        <select
+            id="relativeUnit"
+            style="display:none;">
+            <option value="seconds">秒後</option>
+            <option value="minutes">分後</option>
+            <option value="hours">時間後</option>
+        </select>
+
+        <select id="soundSelect"></select>
+
+        <button id="addBtn">
+            ＋追加
+        </button>
+
+    </div>
+
+    <h2>一括音設定</h2>
+
+    <div class="bulk-box">
+        <select id="bulkSound"></select>
+        <button id="applyBulkSound">
+            全予定へ適用
+        </button>
+    </div>
+
+    <h2>予定一覧</h2>
+
+    <ul id="scheduleList"></ul>
+
+    <button class="danger" id="clearAllBtn">
+        全削除
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
