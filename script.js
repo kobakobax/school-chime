@@ -16,7 +16,44 @@ const SOUNDS = {
         file: "sounds/bell4.m4a"
     }
 };
+let audioContext;
+const audioBuffers = {};
+async function loadSounds() {
 
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    for (const key in SOUNDS) {
+
+        const response = await fetch(SOUNDS[key].file);
+
+        const arrayBuffer =
+            await response.arrayBuffer();
+
+        const audioBuffer =
+            await audioContext.decodeAudioData(arrayBuffer);
+
+        audioBuffers[key] = audioBuffer;
+    }
+}
+function playSound(soundKey) {
+
+    if (!audioBuffers[soundKey]) {
+        console.error("音声未読込:", soundKey);
+        return;
+    }
+
+    const source =
+        audioContext.createBufferSource();
+
+    source.buffer =
+        audioBuffers[soundKey];
+
+    source.connect(
+        audioContext.destination
+    );
+
+    source.start(0);
+}
 let schedules = [];
 let sessionStarted = false;
 
@@ -42,20 +79,26 @@ for(const key in SOUNDS){
 }
 
 document.getElementById("startSessionBtn")
-.addEventListener("click", () => {
+.addEventListener("click", async () => {
 
-    sessionStarted = true;
+    try {
 
-    const audio = new Audio(
-        SOUNDS.bell1.file
-    );
+        if (!audioContext) {
+            await loadSounds();
+        }
 
-    audio.volume = 0;
+        await audioContext.resume();
 
-    audio.play()
-    .catch(()=>{});
+        sessionStarted = true;
 
-    alert("セッション開始");
+        alert("音声が有効になりました");
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert("音声初期化失敗");
+    }
 });
 
 document.getElementById("fullscreenBtn")
@@ -311,13 +354,7 @@ function checkChimes(){
             item.played = true;
 
             if(sessionStarted){
-
-                const audio =
-                new Audio(
-                    SOUNDS[item.sound].file
-                );
-
-                audio.play();
+                playSound(item.sound);
             }
         }
     });
@@ -349,10 +386,7 @@ document.getElementById("testSoundBtn")
     const selectedSound =
         document.getElementById("soundSelect").value;
 
-    const audio =
-        new Audio(SOUNDS[selectedSound].file);
-
-    audio.play()
+    playSound(selectedSound);
         .catch(err => {
             alert(
                 "音声を再生できませんでした。\n先に「セッション開始」を押してください。"
