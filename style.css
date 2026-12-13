@@ -1,0 +1,108 @@
+body{
+    margin:0;
+    padding:20px;
+    font-family:sans-serif;
+    background:#f5f7fa;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+.top-buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+button{
+    cursor:pointer;
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    background:#1976d2;
+    color:white;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.clock-card,
+.next-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.big-time{
+    font-size:3rem;
+    font-weight:bold;
+}
+
+.next-time{
+    font-size:2rem;
+    margin:10px 0;
+}
+
+.countdown{
+    font-size:3rem;
+    color:#e53935;
+    font-weight:bold;
+}
+
+.form-block{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+input,
+select{
+    padding:10px;
+}
+
+#scheduleList{
+    list-style:none;
+    padding:0;
+}
+
+.schedule-item{
+    background:white;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:8px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.delete-btn{
+    background:#d32f2f;
+}
+
+.danger{
+    background:#b71c1c;
+}
+
+@media(max-width:600px){
+
+    .big-time{
+        font-size:2rem;
+    }
+
+    .countdown{
+        font-size:2rem;
+    }
+
+}
