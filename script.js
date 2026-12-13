@@ -1,15 +1,15 @@
 const SOUNDS = {
     bell1: {
         name: "チャイム1",
-        file: "sounds/bell1.mp3"
+        file: "sounds/bell1.m4a"
     },
     bell2: {
         name: "チャイム2",
-        file: "sounds/bell2.mp3"
+        file: "sounds/bell2.m4a"
     },
     bell3: {
         name: "チャイム3",
-        file: "sounds/bell3.mp3"
+        file: "sounds/bell3.m4a"
     }
 };
 
