@@ -338,3 +338,20 @@ window.addEventListener(
         }
     }
 );
+document.getElementById("testSoundBtn")
+.addEventListener("click", () => {
+
+    const selectedSound =
+        document.getElementById("soundSelect").value;
+
+    const audio =
+        new Audio(SOUNDS[selectedSound].file);
+
+    audio.play()
+        .catch(err => {
+            alert(
+                "音声を再生できませんでした。\n先に「セッション開始」を押してください。"
+            );
+            console.error(err);
+        });
+});
