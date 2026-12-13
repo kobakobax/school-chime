@@ -346,15 +346,17 @@ window.addEventListener(
 document.getElementById("testSoundBtn")
 .addEventListener("click", () => {
 
-    alert("ボタンは押された");
-
     const selectedSound =
         document.getElementById("soundSelect").value;
-
-    console.log(selectedSound);
 
     const audio =
         new Audio(SOUNDS[selectedSound].file);
 
-    audio.play();
+    audio.play()
+        .catch(err => {
+            alert(
+                "音声を再生できませんでした。\n先に「セッション開始」を押してください。"
+            );
+            console.error(err);
+        });
 });
