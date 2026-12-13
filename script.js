@@ -64,7 +64,6 @@ async function playSound(soundKey) {
 
     console.log("start実行");
 }
-}
 let schedules = [];
 let sessionStarted = false;
 
