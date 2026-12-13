@@ -387,10 +387,5 @@ document.getElementById("testSoundBtn")
         document.getElementById("soundSelect").value;
 
     playSound(selectedSound);
-        .catch(err => {
-            alert(
-                "音声を再生できませんでした。\n先に「セッション開始」を押してください。"
-            );
-            console.error(err);
-        });
+
 });
